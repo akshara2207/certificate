@@ -1,0 +1,389 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Primary - MACFAST Red */
+    --primary: 0 70% 35%;
+    --primary-dark: 0 70% 28%;
+
+    /* Secondary - Gray */
+    --secondary: 0 0% 45%;
+
+    /* Accent colors */
+    --accent: 0 70% 35%;
+    --accent-gold: 40 90% 50%;
+
+    /* Certificate specific */
+    --certificate-bg: 0 0% 94%;
+    --certificate-border: 0 0% 75%;
+    --certificate-content: 0 0% 100%;
+
+    /* UI Colors */
+    --background: 220 20% 97%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 45%;
+    --border: 220 15% 88%;
+    --input: 220 15% 92%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Certificate specific styles - matches original template ratio */
+.certificate-container {
+    font-family: "Times New Roman", Georgia, serif;
+    background: hsl(var(--certificate-bg));
+    width: 900px;
+    height: 636px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+/* NEW Certificate Styles - Exact Template Match */
+.cert-wrapper {
+    font-family: "Times New Roman", Georgia, serif;
+    background: #f0f0f0;
+    width: 595px;
+    height: 842px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.cert-wrapper * {
+    overflow: visible;
+}
+
+.cert-header-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    flex-shrink: 0;
+}
+
+.cert-body {
+    background: #ffffff;
+    margin: 0 22px;
+    padding: 25px 30px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    box-shadow: none;
+}
+
+.cert-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+.cert-certify {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #000000;
+    margin-bottom: 12px;
+}
+
+.cert-name {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+    margin-bottom: 18px;
+}
+
+.cert-content {
+    font-size: 15px;
+    line-height: 2.2;
+    color: #000000;
+    text-align: justify;
+    flex: 1;
+}
+
+.cert-content strong {
+    font-weight: bold;
+    color: #000000;
+}
+
+.cert-signatures {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.cert-sign {
+    text-align: center;
+    min-width: 120px;
+}
+
+.cert-sign img {
+    height: 50px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.cert-sign-line {
+    width: 100px;
+    height: 50px;
+    margin: 0 auto 8px;
+}
+
+.cert-sign-title {
+    font-size: 13px;
+    color: #000000;
+    font-style: italic;
+}
+
+.cert-footer {
+    background: #f0f0f0;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 12px;
+    color: #000000;
+    border-top: 4px solid #8B0000;
+    flex-shrink: 0;
+}
+
+.cert-footer-link {
+    color: #0066cc;
+    margin-left: 15px;
+}
+
+/* Form Styles */
+.form-section {
+    background: hsl(var(--card));
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+}
+
+.form-input {
+    padding: 10px 14px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: hsl(var(--input));
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsla(var(--primary), 0.1);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: hsl(var(--primary));
+    color: white;
+}
+
+.btn-primary:hover {
+    background: hsl(var(--primary-dark));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px hsla(var(--primary), 0.3);
+}
+
+.btn-secondary {
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+}
+
+.btn-secondary:hover {
+    background: hsl(var(--border));
+}
+
+.btn-success {
+    background: hsl(145, 60%, 40%);
+    color: white;
+}
+
+.btn-success:hover {
+    background: hsl(145, 60%, 35%);
+}
+
+/* Student list styles */
+.student-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: hsl(var(--muted));
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.student-item input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+.student-item input:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+}
+
+.student-number {
+    width: 28px;
+    height: 28px;
+    background: hsl(var(--primary));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* Signature upload */
+.signature-upload {
+    border: 2px dashed hsl(var(--border));
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.signature-upload:hover {
+    border-color: hsl(var(--primary));
+    background: hsla(var(--primary), 0.02);
+}
+
+.signature-preview {
+    max-height: 60px;
+    object-fit: contain;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .certificate-container {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+    }
+}
